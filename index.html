@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trạm Affiliate</title>
+<meta name="theme-color" content="#151a26">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trạm Aff">
+<link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>body{margin:0;font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#151a26;color:#fff;display:grid;place-items:center;min-height:100vh;text-align:center}
+.b{display:inline-block;margin-top:14px;padding:11px 18px;border-radius:9px;background:#e3305a;color:#fff;text-decoration:none;font-weight:600}
+.m{color:#9aa1b2;font-size:13px;max-width:320px;margin:10px auto 0}</style></head>
+<body><div><h2 style="margin:0">Trạm <span style="color:#e3305a">Affiliate</span></h2>
+<div id="s" class="m">Đang tìm máy tính ở nhà...</div><div id="a"></div></div>
+<script>
+(async () => {
+  const s = document.getElementById('s'), a = document.getElementById('a');
+  try {
+    const r = await fetch("https://api.github.com/repos/tramaff/tramaff.github.io/contents/link.json" + '?t=' + Date.now(), { headers: { Accept: 'application/vnd.github.raw' }, cache: 'no-store' });
+    const j = await r.json();
+    if (!j.url || !/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(j.url)) throw 0;
+    const t = new Date(j.updated).toLocaleString('vi-VN');
+    s.textContent = 'Đang mở app (link cập nhật lúc ' + t + ')...';
+    a.innerHTML = '<a class="b" href="' + j.url + '">Mở Trạm Affiliate</a>';
+    setTimeout(() => location.replace(j.url), 800);
+  } catch (e) {
+    s.textContent = 'Chưa lấy được link. Máy tính ở nhà có thể đang tắt, hoặc app chưa mở link công khai.';
+  }
+})();
+</script></body></html>
