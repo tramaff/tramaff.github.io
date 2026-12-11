@@ -12,6 +12,7 @@
 .m{color:#9aa1b2;font-size:13px;max-width:320px;margin:10px auto 0}</style></head>
 <body><div><h2 style="margin:0">Trạm <span style="color:#e3305a">Affiliate</span></h2>
 <div id="s" class="m">Đang tìm máy tính ở nhà...</div><div id="a"></div></div>
+<script src="https://accounts.google.com/gsi/client" async></script>
 <script>
 (async () => {
   const s = document.getElementById('s'), a = document.getElementById('a');
@@ -19,6 +20,18 @@
     const r = await fetch("https://api.github.com/repos/tramaff/tramaff.github.io/contents/link.json" + '?t=' + Date.now(), { headers: { Accept: 'application/vnd.github.raw' }, cache: 'no-store' });
     const j = await r.json();
     if (!j.url || !/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(j.url)) throw 0;
+    if (new URLSearchParams(location.search).get('login') === '1') {
+      // Dang nhap Google: ma dang nhap chi gui toi link app trong link.json, khong toi noi nao khac
+      s.textContent = 'Đăng nhập bằng tài khoản Google của anh';
+      a.innerHTML = '<div id="gbtn" style="margin-top:14px;display:inline-block"></div>';
+      const go = () => {
+        if (!window.google || !google.accounts) return setTimeout(go, 200);
+        google.accounts.id.initialize({ client_id: "82877998300-aa1sg0ja5pkkcq0jk7bq24iu5hoo27op.apps.googleusercontent.com", ux_mode: 'popup',
+          callback: res => location.replace(j.url + '/#g=' + encodeURIComponent(res.credential)) });
+        google.accounts.id.renderButton(document.getElementById('gbtn'), { theme: 'filled_blue', size: 'large', text: 'signin_with', locale: 'vi' });
+      };
+      return go();
+    }
     const t = new Date(j.updated).toLocaleString('vi-VN');
     s.textContent = 'Đang mở app (link cập nhật lúc ' + t + ')...';
     a.innerHTML = '<a class="b" href="' + j.url + '">Mở Trạm Affiliate</a>';
